@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Информатика — РЕАЛ ПББ (503 сұрақ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand-btn" id="brandHomeBtn" type="button" title="Басты бетке өту">
+          <span class="brand-mark" aria-hidden="true">ПББ</span>
+          <span class="brand-text">
+            <strong>Информатика</strong>
+            <span>503 нақты сұрақ</span>
+          </span>
+        </button>
+
+        <nav class="main-nav" aria-label="Негізгі бөлімдер">
+          <button class="nav-tab is-active" data-view="home" type="button">Басты бет</button>
+          <button class="nav-tab" data-view="quiz" id="navQuizTab" type="button" hidden>Белсенді тест</button>
+          <button class="nav-tab" data-view="bank" type="button">Барлық 503 сұрақ</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="mastery-chip" id="topbarMastery" title="Жалпы дайындық прогресі">
+            <span class="mastery-dot"></span>
+            <span id="topbarMasteryText">0 / 503</span>
+          </div>
+          <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Түнгі / күндізгі режим" title="Түнгі / күндізгі режим">
+            <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME / LAUNCH DESK -->
+    <main class="view is-active" id="view-home">
+      <div class="home-layout">
+        <section class="home-main">
+          <div class="desk-header">
+            <h1>Информатика — РЕАЛ ПББ</h1>
+            <p class="desk-lead">
+              Аттестацияға арналған түпнұсқа PDF жинағының барлық <strong>503 сұрағы</strong>:
+              404 жабық сұрақ және 20 мәтіндік блок (99 сұрақ). Ешбір қосымша сұрақ қосылмаған — тек PDF-тегі нақты сұрақтар, кестелер, кодтар және суреттер.
+            </p>
+          </div>
+
+          <!-- Resume Banner (shown only if active unfinished session exists) -->
+          <div class="resume-banner" id="resumeBanner" hidden>
+            <div class="resume-info">
+              <strong id="resumeTitle">Аяқталмаған тест бар</strong>
+              <span id="resumeMeta">12 / 50 сұрақ орындалды</span>
+            </div>
+            <div class="resume-actions">
+              <button class="btn btn-primary" id="resumeSessionBtn" type="button">Жалғастыру</button>
+              <button class="btn btn-ghost" id="discardSessionBtn" type="button">Аяқтау</button>
+            </div>
+          </div>
+
+          <!-- Primary Quick-Start Modes -->
+          <div class="section-block">
+            <div class="section-head">
+              <h2>Тест режимдері</h2>
+              <label class="inline-toggle" title="Нұсқалардың A/B/C/D ретін кездейсоқ араластыру">
+                <input type="checkbox" id="shuffleOptionsToggle" />
+                <span>Нұсқаларды араластыру</span>
+              </label>
+            </div>
+
+            <div class="mode-grid">
+              <!-- Exam Simulation -->
+              <article class="mode-card mode-card-featured">
+                <div class="mode-top">
+                  <span class="mode-tag tag-exam">Емтихан режимі</span>
+                  <span class="mode-meta">50 сұрақ · 70 мин</span>
+                </div>
+                <h3>ПББ емтихан симуляциясы</h3>
+                <p>40 жабық сұрақ және 2 толық мәтіндік блок (10 сұрақ). Жауаптар тек тест аяқталғанда ашылады.</p>
+                <div class="mode-controls">
+                  <button class="btn btn-primary" id="startExamBtn" type="button">Емтиханды бастау</button>
+                </div>
+              </article>
+
+              <!-- Full 503 Practice -->
+              <article class="mode-card">
+                <div class="mode-top">
+                  <span class="mode-tag tag-practice">Жаттығу</span>
+                  <span class="mode-meta">1–503 сұрақ</span>
+                </div>
+                <h3>Барлық 503 сұрақ бойынша</h3>
+                <p>Әр сұраққа жауап берген сәтте дұрыс нұсқа бірден көрсетіледі. Ретімен немесе аралас өтуге болады.</p>
+                <div class="mode-controls">
+                  <button class="btn btn-secondary" id="startAllSeqBtn" type="button">Ретімен (1–503)</button>
+                  <button class="btn btn-ghost" id="startAllMixBtn" type="button">Аралас</button>
+                </div>
+              </article>
+
+              <!-- Custom Range / Part I Chunks -->
+              <article class="mode-card">
+                <div class="mode-top">
+                  <span class="mode-tag tag-range">1-бөлім · 404 сұрақ</span>
+                  <span class="mode-meta">Аралық таңдау</span>
+                </div>
+                <h3>Аралық бойынша жаттығу</h3>
+                <p>Сұрақ нөмірлері бойынша шағын бөліктермен дайындалу (50 сұрақтан немесе өз аралығыңыз).</p>
+                <div class="range-pills" id="rangePills"></div>
+                <div class="custom-range-row">
+                  <input type="number" id="rangeFrom" min="1" max="503" value="1" aria-label="Бастапқы сұрақ нөмірі" />
+                  <span class="range-sep">–</span>
+                  <input type="number" id="rangeTo" min="1" max="503" value="50" aria-label="Соңғы сұрақ нөмірі" />
+                  <button class="btn btn-secondary btn-sm" id="startCustomRangeBtn" type="button">Бастау</button>
+                </div>
+              </article>
+
+              <!-- Mistakes & Bookmarks -->
+              <article class="mode-card">
+                <div class="mode-top">
+                  <span class="mode-tag tag-review">Қайталау</span>
+                  <span class="mode-meta" id="reviewModeMeta">0 қате · 0 таңдаулы</span>
+                </div>
+                <h3>Қателер мен таңдаулылар</h3>
+                <p>Қателескен сұрақтарыңыз бен жұлдызшамен белгілеген сұрақтарды бөлек пысықтау.</p>
+                <div class="mode-controls">
+                  <button class="btn btn-secondary" id="startMistakesBtn" type="button" disabled><span>Қателерді өту (<span id="mistakesBtnCount">0</span>)</span></button>
+                  <button class="btn btn-ghost" id="startBookmarksBtn" type="button" disabled><span>Таңдаулылар (<span id="bookmarksBtnCount">0</span>)</span></button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Part II: 20 Context Blocks -->
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <h2>2-бөлім: Мәтіндік блоктар (20 блок · 99 сұрақ)</h2>
+                <p class="section-sub">Кез келген контекстік блокты жеке немесе барлығын қатар орындаңыз.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="startAllBlocksBtn" type="button">Барлық 20 блокты өту</button>
+            </div>
+            <div class="blocks-grid" id="homeBlocksGrid"></div>
+          </div>
+        </section>
+
+        <!-- Right Sidebar: Progress & Stats -->
+        <aside class="home-aside">
+          <div class="stats-panel">
+            <h2>Дайындық көрсеткіші</h2>
+            <div class="progress-ring-row">
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-head">
+                  <span>Өтілген сұрақтар</span>
+                  <strong id="statSolvedFrac">0 / 503</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="statSolvedBar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <dl class="stats-list">
+              <div class="stat-row">
+                <dt>Дұрыс жауап үлесі</dt>
+                <dd id="statAccuracy">—</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Дұрыс шешілген</dt>
+                <dd class="text-correct" id="statCorrect">0</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Қателер тізімінде</dt>
+                <dd class="text-wrong" id="statMistakes">0</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Таңдаулы сұрақтар</dt>
+                <dd class="text-flag" id="statBookmarks">0</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Аяқталған емтихандар</dt>
+                <dd id="statExamsCount">0</dd>
+              </div>
+            </dl>
+
+            <div class="history-box" id="examHistoryBox" hidden>
+              <h3>Соңғы нәтижелер</h3>
+              <ul class="history-list" id="examHistoryList"></ul>
+            </div>
+
+            <div class="stats-footer">
+              <p class="source-caption">Дереккөз: Информатика — REAL ПББ KZ.pdf · Qazstep</p>
+              <button class="btn btn-text-danger" id="resetProgressBtn" type="button">Прогресті тазалау</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: ACTIVE TEST SESSION -->
+    <main class="view" id="view-quiz">
+      <!-- Sticky Session Subbar -->
+      <div class="session-bar">
+        <div class="session-bar-inner">
+          <div class="session-left">
+            <button class="btn btn-ghost btn-sm" id="exitQuizBtn" type="button">Басты бет</button>
+            <div class="session-title-wrap">
+              <span class="session-mode-pill" id="sessionModePill">Жаттығу</span>
+              <strong class="session-title" id="sessionTitle">1–50 сұрақ</strong>
+            </div>
+          </div>
+
+          <div class="session-center">
+            <span class="session-counter" id="sessionCounter">1 / 50</span>
+            <div class="session-mini-track" aria-hidden="true">
+              <div class="session-mini-fill" id="sessionMiniFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="session-right">
+            <span class="session-timer" id="sessionTimer" hidden>70:00</span>
+            <button class="btn btn-ghost btn-sm mobile-palette-btn" id="mobilePaletteBtn" type="button">
+              <span>Сұрақтар (<span id="mobileAnsweredCount">0</span>)</span>
+            </button>
+            <button class="btn btn-primary btn-sm" id="finishQuizBtn" type="button">Аяқтау</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Question Workspace -->
+      <div class="quiz-layout" id="quizWorkspace">
+        <section class="quiz-sheet-col">
+          <!-- Context Block Reference Panel (shown for Part II questions) -->
+          <section class="context-panel" id="contextPanel" hidden>
+            <div class="context-panel-head">
+              <div>
+                <span class="context-badge" id="contextBadge">Мәтіндік блок</span>
+                <h2 class="context-title" id="contextTitle"></h2>
+              </div>
+              <button class="btn btn-ghost btn-xs" id="toggleContextBtn" type="button">Жасыру</button>
+            </div>
+            <div class="context-body" id="contextBody"></div>
+          </section>
+
+          <!-- Question Card -->
+          <article class="question-sheet" id="questionSheet">
+            <div class="question-meta-row">
+              <div class="question-meta-left">
+                <span class="q-num-badge" id="qNumBadge">№1</span>
+                <span class="q-part-label" id="qPartLabel">1-бөлім · 1-бет</span>
+              </div>
+              <div class="question-meta-right">
+                <button class="btn btn-ghost btn-xs" id="flagQuestionBtn" type="button" title="Кейін тексеруге белгілеу (M)">
+                  Белгілеу
+                </button>
+                <button class="btn btn-ghost btn-xs" id="bookmarkQuestionBtn" type="button" title="Таңдаулыларға қосу (F)">
+                  <span id="bookmarkStar">☆</span> Таңдаулы
+                </button>
+              </div>
+            </div>
+
+            <div class="question-stem" id="questionStem"></div>
+            <div class="question-media" id="questionMedia"></div>
+
+            <div class="options-list" id="optionsList" role="radiogroup" aria-label="Жауап нұсқалары"></div>
+
+            <div class="feedback-bar" id="feedbackBar" hidden></div>
+
+            <div class="question-footer">
+              <button class="btn btn-secondary" id="prevQuestionBtn" type="button">Алдыңғы</button>
+              <div class="question-footer-mid">
+                <button class="btn btn-ghost btn-sm" id="revealAnswerBtn" type="button" hidden>Жауапты көрсету</button>
+              </div>
+              <button class="btn btn-primary" id="nextQuestionBtn" type="button">Келесі</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right Question Palette Sidebar -->
+        <aside class="palette-sidebar" id="paletteSidebar" aria-label="Сұрақтар навигаторы">
+          <div class="palette-card">
+            <div class="palette-head">
+              <h3>Сұрақтар тізімі</h3>
+              <button class="icon-btn palette-close-btn" id="closePaletteBtn" type="button" aria-label="Жабу">✕</button>
+            </div>
+
+            <div class="palette-summary" id="paletteSummary"></div>
+
+            <div class="palette-grid" id="paletteGrid"></div>
+
+            <div class="palette-legend">
+              <span><i class="dot dot-current"></i>Ағымдағы</span>
+              <span><i class="dot dot-answered"></i>Жауап берілді</span>
+              <span><i class="dot dot-correct"></i>Дұрыс</span>
+              <span><i class="dot dot-wrong"></i>Қате</span>
+              <span><i class="dot dot-flagged"></i>Белгіленген</span>
+            </div>
+
+            <div class="kbd-hints">
+              <span>Пернелер:</span>
+              <kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd> таңдау ·
+              <kbd>←</kbd><kbd>→</kbd> өту ·
+              <kbd>F</kbd> таңдаулы
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Result & Review Panel (shown after finishing session) -->
+      <section class="results-wrap" id="resultsPanel" hidden>
+        <div class="results-card">
+          <div class="results-header">
+            <div>
+              <span class="session-mode-pill" id="resModePill">Нәтиже</span>
+              <h1 id="resTitle">Тест аяқталды</h1>
+              <p class="results-subtitle" id="resSubtitle"></p>
+            </div>
+            <div class="score-readout">
+              <strong id="resPercent">0%</strong>
+              <span id="resScoreFrac">0 / 0 дұрыс</span>
+            </div>
+          </div>
+
+          <div class="results-metrics" id="resMetrics"></div>
+
+          <div class="results-actions">
+            <button class="btn btn-primary" id="retryWrongFromResBtn" type="button" hidden>Қате сұрақтарды қайта өту</button>
+            <button class="btn btn-secondary" id="restartSameSessionBtn" type="button">Қайта бастау</button>
+            <button class="btn btn-ghost" id="resHomeBtn" type="button">Басты бетке оралу</button>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <div class="review-head">
+            <h2>Сұрақтарды талдау</h2>
+            <div class="filter-pills" id="reviewFilterPills">
+              <button class="pill is-active" data-rfilter="all" type="button">Барлығы</button>
+              <button class="pill" data-rfilter="wrong" type="button">Қателер</button>
+              <button class="pill" data-rfilter="unanswered" type="button">Жауапсыз</button>
+              <button class="pill" data-rfilter="correct" type="button">Дұрыс</button>
+            </div>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 3: FULL 503 QUESTION BANK -->
+    <main class="view" id="view-bank">
+      <div class="bank-layout">
+        <header class="bank-header">
+          <div>
+            <h1>Барлық 503 сұрақ базасы</h1>
+            <p class="desk-lead">Нөмір, кілт сөз немесе сүзгі бойынша іздеңіз. Сүзілген сұрақтардан бірден тест бастауға болады.</p>
+          </div>
+          <div class="bank-header-actions">
+            <label class="inline-toggle">
+              <input type="checkbox" id="bankShowAnswersToggle" checked />
+              <span>Дұрыс жауапты көрсету</span>
+            </label>
+            <button class="btn btn-primary btn-sm" id="practiceFilteredBtn" type="button">Сүзілгендерден тест бастау</button>
+          </div>
+        </header>
+
+        <div class="bank-toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="search" id="bankSearchInput" placeholder="Іздеу: нөмір (мыс. 147), SQL, Excel, Python, Виженер..." autocomplete="off" />
+          </div>
+
+          <div class="filter-pills" id="bankFilterPills">
+            <button class="pill is-active" data-bfilter="all" type="button">Барлығы (503)</button>
+            <button class="pill" data-bfilter="part1" type="button">1-бөлім (404)</button>
+            <button class="pill" data-bfilter="part2" type="button">2-бөлім (99)</button>
+            <button class="pill" data-bfilter="images" type="button">Суретті</button>
+            <button class="pill" data-bfilter="code" type="button">Кодты</button>
+            <button class="pill" data-bfilter="mistakes" type="button">Қателер</button>
+            <button class="pill" data-bfilter="bookmarks" type="button">Таңдаулылар</button>
+          </div>
+        </div>
+
+        <div class="bank-meta-row">
+          <span id="bankResultCount">503 сұрақ табылды</span>
+          <div class="bank-pagination" id="bankPaginationTop"></div>
+        </div>
+
+        <div class="bank-list" id="bankList"></div>
+        <div class="bank-pagination bank-pagination-bottom" id="bankPaginationBottom"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="lightbox" id="imageLightbox" hidden role="dialog" aria-modal="true" aria-label="Суретті үлкейту">
+    <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="Жабу">✕</button>
+    <img id="lightboxImg" src="" alt="Үлкейтілген сурет" />
+  </div>
+
+  <!-- Mobile Palette Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
